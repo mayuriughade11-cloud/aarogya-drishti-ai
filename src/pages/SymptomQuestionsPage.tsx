@@ -5,14 +5,9 @@ import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import ProgressStepper from '../components/common/ProgressStepper';
 import { usePatient } from '../hooks/usePatient';
+import { useLanguage } from '../hooks/useLanguage';
+import { t } from '../i18n/translations';
 import type { SymptomAnswers } from '../types/health';
-
-const steps = [
-  'Location',
-  'Duration',
-  'Symptoms',
-  'Risk factors',
-];
 
 const initialAnswers: SymptomAnswers = {
   location: '',
@@ -32,9 +27,16 @@ const initialAnswers: SymptomAnswers = {
 export default function SymptomQuestionsPage() {
   const navigate = useNavigate();
   const { patient } = usePatient();
+  const { language } = useLanguage();
   const [answers, setAnswers] = useLocalStorage<SymptomAnswers>('aarogya-symptom-answers', initialAnswers);
   const [step, setStep] = useState(0);
   const [touched, setTouched] = useState(false);
+  const steps = [
+    t('location', language),
+    t('duration', language),
+    t('symptoms', language),
+    t('riskFactors', language),
+  ];
 
   useEffect(() => {
     if (!patient.name || !patient.consent) {
@@ -47,19 +49,19 @@ export default function SymptomQuestionsPage() {
       case 0:
         return (
           <div className="space-y-4">
-            <p className="text-slate-700">Where is the symptom located?</p>
+            <p className="text-slate-700">{t('symptomLocationQuestion', language)}</p>
             <input
               value={answers.location}
               onChange={(event) => setAnswers({ ...answers, location: event.target.value })}
               className="w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500"
-              placeholder="Arm, leg, face, chest"
+              placeholder={t('symptomLocationPlaceholder', language)}
             />
           </div>
         );
       case 1:
         return (
           <div className="grid gap-3">
-            {['Less than 1 day', '1–3 days', 'More than 1 week', 'More than 2 weeks'].map((duration) => (
+            {[t('durationLessThanOneDay', language), t('duration1To3Days', language), t('durationMoreThan1Week', language), t('durationMoreThan2Weeks', language)].map((duration) => (
               <button
                 key={duration}
                 type="button"
@@ -75,14 +77,14 @@ export default function SymptomQuestionsPage() {
         return (
           <div className="grid gap-3">
             {[
-              { key: 'painful', label: 'Is it painful?' },
-              { key: 'itching', label: 'Is it itching?' },
-              { key: 'spreading', label: 'Is it spreading?' },
-              { key: 'swelling', label: 'Is there swelling?' },
-              { key: 'fever', label: 'Is there fever?' },
-              { key: 'bleeding', label: 'Is there bleeding?' },
-              { key: 'pus', label: 'Is there pus or discharge?' },
-              { key: 'smell', label: 'Is there a bad smell?' },
+              { key: 'painful', label: t('symptomPainful', language) },
+              { key: 'itching', label: t('symptomItching', language) },
+              { key: 'spreading', label: t('symptomSpreading', language) },
+              { key: 'swelling', label: t('symptomSwelling', language) },
+              { key: 'fever', label: t('symptomFever', language) },
+              { key: 'bleeding', label: t('symptomBleeding', language) },
+              { key: 'pus', label: t('symptomPus', language) },
+              { key: 'smell', label: t('symptomSmell', language) },
             ].map((item) => (
               <button
                 key={item.key}
@@ -103,14 +105,14 @@ export default function SymptomQuestionsPage() {
               onClick={() => setAnswers({ ...answers, diabetes: !answers.diabetes })}
               className={`rounded-3xl border px-4 py-4 text-left transition ${answers.diabetes ? 'border-brand-600 bg-brand-50' : 'border-slate-300 bg-white hover:border-slate-400'}`}
             >
-              <p className="font-semibold text-slate-900">Does the patient have diabetes?</p>
+              <p className="font-semibold text-slate-900">{t('symptomDiabetes', language)}</p>
             </button>
             <button
               type="button"
               onClick={() => setAnswers({ ...answers, vulnerable: !answers.vulnerable })}
               className={`rounded-3xl border px-4 py-4 text-left transition ${answers.vulnerable ? 'border-brand-600 bg-brand-50' : 'border-slate-300 bg-white hover:border-slate-400'}`}
             >
-              <p className="font-semibold text-slate-900">Is the patient a child, pregnant woman, elderly person, or immunocompromised?</p>
+              <p className="font-semibold text-slate-900">{t('symptomVulnerable', language)}</p>
             </button>
           </div>
         );
@@ -133,20 +135,20 @@ export default function SymptomQuestionsPage() {
     <Card>
       <div className="space-y-6">
         <div>
-          <h2 className="text-2xl font-semibold text-slate-900">Symptom questions</h2>
-          <p className="mt-2 text-slate-600">Answer the questions step by step to help the screening engine.</p>
+          <h2 className="text-2xl font-semibold text-slate-900">{t('symptomQuestionsTitle', language)}</h2>
+          <p className="mt-2 text-slate-600">{t('symptomQuestionsDescription', language)}</p>
         </div>
         <ProgressStepper steps={steps} activeIndex={step} />
         <div className="rounded-[1.75rem] border border-slate-200 bg-slate-50 p-5">
           {stepContent()}
-          {step === 0 && touched && !answers.location.trim() && <p className="mt-3 text-sm text-red-700">Please enter the symptom location.</p>}
+          {step === 0 && touched && !answers.location.trim() && <p className="mt-3 text-sm text-red-700">{t('symptomLocationRequired', language)}</p>}
         </div>
         <div className="flex justify-between gap-3">
           <Button type="button" className="bg-slate-700 hover:bg-slate-800" onClick={() => navigate('/screening/upload')}>
-            Back
+            {t('back', language)}
           </Button>
           <Button type="button" onClick={handleNext}>
-            {step === steps.length - 1 ? 'Submit' : 'Next'}
+            {step === steps.length - 1 ? t('submit', language) : t('next', language)}
           </Button>
         </div>
       </div>

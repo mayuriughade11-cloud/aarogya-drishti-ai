@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useScreening } from '../hooks/useScreening';
 import { usePatient } from '../hooks/usePatient';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { useLanguage } from '../hooks/useLanguage';
+import { t } from '../i18n/translations';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 
@@ -12,6 +14,7 @@ export default function FollowUpPage() {
   const navigate = useNavigate();
   const { workflow, updateCase } = useScreening();
   const { patient } = usePatient();
+  const { language } = useLanguage();
   const [selectedStatus, setSelectedStatus] = useState<typeof statusOptions[number]>('Improved');
   const [notes, setNotes] = useState('');
   const [caseList, setCaseList] = useLocalStorage<any[]>('aarogya-case-list', []);
@@ -44,8 +47,8 @@ export default function FollowUpPage() {
     <Card>
       <div className="space-y-6">
         <div>
-          <h2 className="text-2xl font-semibold text-slate-900">Follow-up report</h2>
-          <p className="mt-2 text-slate-600">Let us know whether the patient visited the facility and how the condition changed.</p>
+          <h2 className="text-2xl font-semibold text-slate-900">{t('followTitle', language)}</h2>
+          <p className="mt-2 text-slate-600">{t('followDescription', language)}</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {statusOptions.map((option) => (
@@ -60,21 +63,21 @@ export default function FollowUpPage() {
           ))}
         </div>
         <label className="block">
-          <span className="text-sm font-medium text-slate-700">Additional notes</span>
-          <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={4} className="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500" placeholder="Write any updates for the health worker." />
+          <span className="text-sm font-medium text-slate-700">{t('additionalNotes', language)}</span>
+          <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={4} className="mt-2 w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-brand-500" placeholder={t('notesPlaceholder', language)} />
         </label>
         {selectedStatus === 'Worsened' && (
           <div className="rounded-3xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-            If the condition has worsened, seek immediate medical attention and inform a health worker right away.
+            {t('worsenedWarning', language)}
           </div>
         )}
-        {saved && <div className="rounded-3xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">Follow-up record saved successfully.</div>}
+        {saved && <div className="rounded-3xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{t('savedSuccess', language)}</div>}
         <div className="flex justify-between gap-3">
           <Button type="button" className="bg-slate-700 hover:bg-slate-800" onClick={() => navigate('/screening/result')}>
-            Back
+            {t('back', language)}
           </Button>
           <Button type="button" onClick={handleSave}>
-            Save follow-up
+            {t('saveFollowUp', language)}
           </Button>
         </div>
       </div>

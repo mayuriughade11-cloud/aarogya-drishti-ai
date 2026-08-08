@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { User, Users } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import { t } from '../i18n/translations';
 import Button from '../components/common/Button';
 
 export default function ModePage() {
@@ -10,8 +11,8 @@ export default function ModePage() {
   return (
     <div className="space-y-6">
       <section className="rounded-[2rem] border border-slate-200 bg-white/95 p-6 shadow-soft">
-        <h2 className="text-2xl font-semibold text-slate-900">Choose your role</h2>
-        <p className="mt-2 text-slate-600">Select the mode that best matches your use case.</p>
+        <h2 className="text-2xl font-semibold text-slate-900">{t('chooseRoleTitle', language)}</h2>
+        <p className="mt-2 text-slate-600">{t('chooseRoleDescription', language)}</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <button
             onClick={() => navigate('/patient-details')}
@@ -20,8 +21,8 @@ export default function ModePage() {
             <div className="flex items-center gap-3 text-brand-700">
               <User className="h-6 w-6" />
               <div>
-                <p className="text-lg font-semibold">I am a patient or family member</p>
-                <p className="mt-1 text-sm text-slate-600">Access screening and nearby referral support.</p>
+                <p className="text-lg font-semibold">{t('patientMode', language)}</p>
+                <p className="mt-1 text-sm text-slate-600">{t('patientModeDescription', language)}</p>
               </div>
             </div>
           </button>
@@ -32,8 +33,8 @@ export default function ModePage() {
             <div className="flex items-center gap-3 text-brand-700">
               <Users className="h-6 w-6" />
               <div>
-                <p className="text-lg font-semibold">I am a health worker</p>
-                <p className="mt-1 text-sm text-slate-600">Track cases, manage referrals and monitor follow-up.</p>
+                <p className="text-lg font-semibold">{t('workerMode', language)}</p>
+                <p className="mt-1 text-sm text-slate-600">{t('workerModeDescription', language)}</p>
               </div>
             </div>
           </button>

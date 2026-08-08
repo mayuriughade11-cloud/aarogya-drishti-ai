@@ -4,6 +4,8 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pi
 import { Search, Activity, Clock3, AlertTriangle, CheckCircle2, Users } from 'lucide-react';
 import Card from '../components/common/Card';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { useLanguage } from '../hooks/useLanguage';
+import { t } from '../i18n/translations';
 import type { ScreeningCase } from '../types/health';
 
 const urgencyColors: Record<string, string> = {
@@ -17,6 +19,7 @@ const urgencyColors: Record<string, string> = {
 export default function HealthWorkerDashboardPage() {
   const [query, setQuery] = useState('');
   const [cases] = useLocalStorage<ScreeningCase[]>('aarogya-case-list', []);
+  const { language } = useLanguage();
 
   const filtered = useMemo(
     () => cases.filter((item) => item.patient.name.toLowerCase().includes(query.toLowerCase()) || item.patient.village.toLowerCase().includes(query.toLowerCase())),
@@ -41,10 +44,10 @@ export default function HealthWorkerDashboardPage() {
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { label: 'Total screenings', value: totals.total, icon: Activity, color: 'bg-slate-100 text-slate-900' },
-          { label: 'Emergency cases', value: totals.emergency, icon: AlertTriangle, color: 'bg-red-100 text-red-700' },
-          { label: 'Same-day referrals', value: totals.urgent, icon: Clock3, color: 'bg-orange-100 text-orange-700' },
-          { label: 'Follow-ups required', value: totals.followUp, icon: Users, color: 'bg-emerald-100 text-emerald-700' },
+          { label: t('dashboardTotal', language), value: totals.total, icon: Activity, color: 'bg-slate-100 text-slate-900' },
+          { label: t('dashboardEmergency', language), value: totals.emergency, icon: AlertTriangle, color: 'bg-red-100 text-red-700' },
+          { label: t('dashboardUrgent', language), value: totals.urgent, icon: Clock3, color: 'bg-orange-100 text-orange-700' },
+          { label: t('dashboardFollowUp', language), value: totals.followUp, icon: Users, color: 'bg-emerald-100 text-emerald-700' },
         ].map((item) => (
           <Card key={item.label} className="flex items-center justify-between gap-4">
             <div>
@@ -59,7 +62,7 @@ export default function HealthWorkerDashboardPage() {
       </div>
       <div className="grid gap-4 xl:grid-cols-2">
         <Card>
-          <h3 className="text-lg font-semibold text-slate-900">Cases by urgency</h3>
+          <h3 className="text-lg font-semibold text-slate-900">{t('dashboardCasesUrgency', language)}</h3>
           <div className="mt-4 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={urgencyData} margin={{ top: 10, right: 0, left: 0, bottom: 0 }}>
@@ -73,7 +76,7 @@ export default function HealthWorkerDashboardPage() {
           </div>
         </Card>
         <Card>
-          <h3 className="text-lg font-semibold text-slate-900">Cases by village</h3>
+          <h3 className="text-lg font-semibold text-slate-900">{t('dashboardCasesVillage', language)}</h3>
           <div className="mt-4 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -89,32 +92,32 @@ export default function HealthWorkerDashboardPage() {
       <Card>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">Recent patient cases</h3>
-            <p className="text-sm text-slate-600">Search and manage the latest referrals and follow-up status.</p>
+            <h3 className="text-lg font-semibold text-slate-900">{t('dashboardRecent', language)}</h3>
+            <p className="text-sm text-slate-600">{t('dashboardRecent', language)}</p>
           </div>
           <div className="flex items-center gap-2 rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3">
             <Search className="h-4 w-4 text-slate-500" />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name or village" className="w-full bg-transparent text-sm outline-none" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('dashboardSearch', language)} className="w-full bg-transparent text-sm outline-none" />
           </div>
         </div>
         <div className="mt-4 overflow-x-auto">
           <table className="min-w-full text-left text-sm text-slate-700">
             <thead>
               <tr>
-                <th className="border-b border-slate-200 px-4 py-3">Patient</th>
-                <th className="border-b border-slate-200 px-4 py-3">Age</th>
-                <th className="border-b border-slate-200 px-4 py-3">Village</th>
-                <th className="border-b border-slate-200 px-4 py-3">Category</th>
-                <th className="border-b border-slate-200 px-4 py-3">Urgency</th>
-                <th className="border-b border-slate-200 px-4 py-3">Appointment</th>
-                <th className="border-b border-slate-200 px-4 py-3">Follow-up</th>
-                <th className="border-b border-slate-200 px-4 py-3">Action</th>
+                <th className="border-b border-slate-200 px-4 py-3">{t('dashboardPatient', language)}</th>
+                <th className="border-b border-slate-200 px-4 py-3">{t('dashboardAge', language)}</th>
+                <th className="border-b border-slate-200 px-4 py-3">{t('dashboardVillage', language)}</th>
+                <th className="border-b border-slate-200 px-4 py-3">{t('dashboardCategory', language)}</th>
+                <th className="border-b border-slate-200 px-4 py-3">{t('dashboardUrgency', language)}</th>
+                <th className="border-b border-slate-200 px-4 py-3">{t('dashboardAppointment', language)}</th>
+                <th className="border-b border-slate-200 px-4 py-3">{t('dashboardFollowLabel', language)}</th>
+                <th className="border-b border-slate-200 px-4 py-3">{t('dashboardAction', language)}</th>
               </tr>
             </thead>
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-6 text-center text-slate-500">No cases match the search.</td>
+                  <td colSpan={8} className="px-4 py-6 text-center text-slate-500">{t('dashboardNoCases', language)}</td>
                 </tr>
               ) : (
                 filtered.slice(0, 8).map((item) => (
@@ -124,10 +127,10 @@ export default function HealthWorkerDashboardPage() {
                     <td className="px-4 py-3">{item.patient.village}</td>
                     <td className="px-4 py-3">{item.result.category}</td>
                     <td className="px-4 py-3"><span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-slate-700">{item.result.urgency}</span></td>
-                    <td className="px-4 py-3">{item.appointmentId ? 'Confirmed' : 'Pending'}</td>
-                    <td className="px-4 py-3">{item.followUp?.status ?? 'None'}</td>
+                    <td className="px-4 py-3">{item.appointmentId ? t('confirmed', language) : t('pending', language)}</td>
+                    <td className="px-4 py-3">{item.followUp?.status ?? t('none', language)}</td>
                     <td className="px-4 py-3">
-                      <Link to={`/health-worker/cases/${item.id}`} className="text-brand-700 hover:underline">View</Link>
+                      <Link to={`/health-worker/cases/${item.id}`} className="text-brand-700 hover:underline">{t('dashboardView', language)}</Link>
                     </td>
                   </tr>
                 ))

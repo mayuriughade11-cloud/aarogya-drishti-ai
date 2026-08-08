@@ -5,11 +5,11 @@ import { useLanguage } from '../hooks/useLanguage';
 import { t } from '../i18n/translations';
 
 const navItems = [
-  { to: '/', label: 'Home', icon: Home },
-  { to: '/facilities', label: 'Facilities', icon: MapPin },
-  { to: '/follow-up', label: 'Follow-up', icon: MessageCircle },
-  { to: '/health-worker/dashboard', label: 'Dashboard', icon: BriefcaseMedical },
-  { to: '/privacy', label: 'Privacy', icon: ShieldCheck },
+  { to: '/', labelKey: 'home', icon: Home },
+  { to: '/facilities', labelKey: 'facilitiesNav', icon: MapPin },
+  { to: '/follow-up', labelKey: 'followUp', icon: MessageCircle },
+  { to: '/health-worker/dashboard', labelKey: 'dashboardNav', icon: BriefcaseMedical },
+  { to: '/privacy', labelKey: 'privacyNav', icon: ShieldCheck },
 ];
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
@@ -28,7 +28,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
             <button
               type="button"
               onClick={() => {
-                const text = `${t('appName', language)}. ${t('tagline', language)}. Choose language or start screening.`;
+                const text = `${t('appName', language)}. ${t('tagline', language)}. ${t('chooseLanguage', language)}`;
                 if ('speechSynthesis' in window) {
                   window.speechSynthesis.cancel();
                   window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
@@ -36,7 +36,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
               }}
               className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-brand-50"
             >
-              <Volume2 className="h-4 w-4" /> Voice
+              <Volume2 className="h-4 w-4" /> {t('voice', language)}
             </button>
             <Link to="/language" className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-brand-50">
               {language.toUpperCase()}
@@ -55,7 +55,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
             return (
               <Link key={item.to} to={item.to} className={`flex flex-col items-center text-xs ${active ? 'text-brand-700' : 'text-slate-500'}`}>
                 <Icon className="h-5 w-5" />
-                <span>{item.label}</span>
+                <span>{t(item.labelKey, language)}</span>
               </Link>
             );
           })}

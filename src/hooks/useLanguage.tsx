@@ -9,7 +9,18 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<LanguageCode>('en');
+  const [language, setLanguage] = useState<LanguageCode>(() => {
+    if (typeof window === 'undefined') return 'en';
+    const stored = window.localStorage.getItem('aarogya-language');
+    return (stored as LanguageCode | null) ?? 'en';
+  });
+
+  useMemo(() => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('aarogya-language', language);
+    }
+  }, [language]);
+
   const value = useMemo(() => ({ language, setLanguage }), [language]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

@@ -4,12 +4,15 @@ import { Loader2 } from 'lucide-react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { usePatient } from '../hooks/usePatient';
 import { useScreening } from '../hooks/useScreening';
+import { useLanguage } from '../hooks/useLanguage';
+import { t } from '../i18n/translations';
 import { runPrototypeScreening } from '../services/screeningService';
 import type { ScreeningCase, SymptomAnswers } from '../types/health';
 
 export default function ProcessingPage() {
   const navigate = useNavigate();
   const { patient } = usePatient();
+  const { language } = useLanguage();
   const { startCase } = useScreening();
   const [caseList, setCaseList] = useLocalStorage<ScreeningCase[]>('aarogya-case-list', []);
   const [imageData, setImageData] = useLocalStorage<string | null>('aarogya-selected-image', null);
@@ -36,7 +39,7 @@ export default function ProcessingPage() {
       return;
     }
     const timer = setTimeout(() => {
-      const result = runPrototypeScreening(symptoms, patient.age, imageQuality.valid);
+      const result = runPrototypeScreening(symptoms, patient.age, imageQuality.valid, language);
       const created = startCase(patient, imageData, imageQuality, symptoms, result);
       setCaseList([...caseList, created]);
       setScreeningCase(created);
@@ -48,8 +51,8 @@ export default function ProcessingPage() {
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center justify-center rounded-[2rem] border border-slate-200 bg-white/95 p-10 shadow-soft text-center">
       <Loader2 className="mb-6 h-14 w-14 animate-spin text-brand-700" />
-      <h2 className="text-2xl font-semibold text-slate-900">Processing your screening</h2>
-      <p className="mt-2 text-slate-600">The prototype screening engine is reviewing the symptom details and preparing your referral guidance.</p>
+      <h2 className="text-2xl font-semibold text-slate-900">{t('processingTitle', language)}</h2>
+      <p className="mt-2 text-slate-600">{t('processingDescription', language)}</p>
     </div>
   );
 }

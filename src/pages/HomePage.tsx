@@ -17,7 +17,7 @@ export default function HomePage() {
               {t('welcome', language)}
             </h1>
             <p className="max-w-2xl text-slate-600 sm:text-lg">
-              AI-assisted preliminary health screening and referral support designed for rural communities.
+              {t('homeIntro', language)}
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link to="/language">
@@ -32,19 +32,19 @@ export default function HomePage() {
             <div className="space-y-5">
               <div className="flex items-center gap-3 text-brand-700">
                 <Globe className="h-6 w-6" />
-                <p className="font-semibold">Local-language support</p>
+                <p className="font-semibold">{t('localLanguageSupport', language)}</p>
               </div>
               <div className="flex items-center gap-3 text-brand-700">
                 <ShieldCheck className="h-6 w-6" />
-                <p className="font-semibold">Privacy-conscious screening</p>
+                <p className="font-semibold">{t('privacyScreening', language)}</p>
               </div>
               <div className="flex items-center gap-3 text-brand-700">
                 <HeartHandshake className="h-6 w-6" />
-                <p className="font-semibold">Medical consultation recommended</p>
+                <p className="font-semibold">{t('consultationRecommended', language)}</p>
               </div>
               <div className="flex items-center gap-3 text-brand-700">
                 <Sparkles className="h-6 w-6" />
-                <p className="font-semibold">Low-bandwidth prototype design</p>
+                <p className="font-semibold">{t('lowBandwidth', language)}</p>
               </div>
             </div>
           </div>
@@ -53,9 +53,9 @@ export default function HomePage() {
 
       <section className="grid gap-4 rounded-[2rem] border border-slate-200 bg-white/90 p-6 shadow-soft sm:grid-cols-3">
         {[
-          { label: 'Capture the visible symptom', icon: ArrowRightCircle },
-          { label: 'Answer simple questions', icon: ArrowRightCircle },
-          { label: 'Get urgency guidance and find nearby care', icon: ArrowRightCircle },
+          { label: t('homeStepCapture', language), icon: ArrowRightCircle },
+          { label: t('homeStepQuestions', language), icon: ArrowRightCircle },
+          { label: t('homeStepCare', language), icon: ArrowRightCircle },
         ].map((step) => (
           <div key={step.label} className="rounded-3xl bg-slate-50 p-5">
             <div className="flex items-center gap-3 text-brand-700">

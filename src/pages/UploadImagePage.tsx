@@ -6,12 +6,15 @@ import Card from '../components/common/Card';
 import { analyzeImage } from '../services/aiVisionService';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { usePatient } from '../hooks/usePatient';
+import { useLanguage } from '../hooks/useLanguage';
+import { t } from '../i18n/translations';
 
 const defaultQuality = { valid: false, message: 'Please upload an image to continue.', fileName: undefined };
 
 export default function UploadImagePage() {
   const navigate = useNavigate();
   const { patient } = usePatient();
+  const { language } = useLanguage();
   const [imageDataUrl, setImageDataUrl] = useLocalStorage<string | null>('aarogya-selected-image', null);
   const [imageQuality, setImageQuality] = useLocalStorage<{ valid: boolean; message: string; fileName?: string }>('aarogya-image-quality', defaultQuality);
   const [pending, setPending] = useState(false);
@@ -52,8 +55,8 @@ export default function UploadImagePage() {
     <Card>
       <div className="space-y-6">
         <div>
-          <h2 className="text-2xl font-semibold text-slate-900">Capture or upload the symptom photo</h2>
-          <p className="mt-2 text-slate-600">Use sufficient lighting, keep the camera steady, and show the affected area clearly.</p>
+          <h2 className="text-2xl font-semibold text-slate-900">{t('uploadTitle', language)}</h2>
+          <p className="mt-2 text-slate-600">{t('uploadDescription', language)}</p>
         </div>
         <div className="grid gap-4 lg:grid-cols-[1.3fr_0.7fr]">
           <div className="space-y-4">
@@ -62,16 +65,16 @@ export default function UploadImagePage() {
               <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-brand-100 text-brand-700">
                 <Camera className="h-8 w-8" />
               </div>
-              <p className="mt-4 text-sm font-semibold text-slate-900">Upload from gallery or use camera</p>
+              <p className="mt-4 text-sm font-semibold text-slate-900">{t('uploadInputLabel', language)}</p>
               <p className="mt-2 text-sm text-slate-500">JPEG, PNG, WEBP, or GIF files, up to 10 MB.</p>
             </label>
             <div className="rounded-3xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
-              <p className="font-semibold text-slate-900">Photography guidance</p>
+              <p className="font-semibold text-slate-900">{t('uploadTips', language)}</p>
               <ul className="mt-3 space-y-2 list-disc pl-5">
-                <li>Use sufficient lighting.</li>
-                <li>Keep camera steady.</li>
-                <li>Focus on the affected area.</li>
-                <li>Avoid including the patient’s face unless needed.</li>
+                <li>{t('uploadTipLighting', language)}</li>
+                <li>{t('uploadTipSteady', language)}</li>
+                <li>{t('uploadTipFocus', language)}</li>
+                <li>{t('uploadTipFace', language)}</li>
               </ul>
             </div>
           </div>
@@ -80,21 +83,21 @@ export default function UploadImagePage() {
               <div className="space-y-4">
                 <img src={imageDataUrl} alt="symptom preview" className="mx-auto max-h-72 w-full rounded-3xl object-cover" />
                 <div className="rounded-3xl border border-slate-200 bg-white p-4 text-sm">
-                  <p className="font-semibold text-slate-900">Image review</p>
+                  <p className="font-semibold text-slate-900">{t('imageReview', language)}</p>
                   <p className={`mt-2 ${summary.valid ? 'text-emerald-700' : 'text-orange-600'}`}>{summary.message}</p>
                   {summary.fileName && <p className="mt-2 text-slate-500">{summary.fileName}</p>}
                 </div>
                 <div className="flex gap-3">
                   <button type="button" onClick={() => { setImageDataUrl(null); setImageQuality(defaultQuality); }} className="inline-flex flex-1 items-center justify-center rounded-3xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 transition hover:bg-slate-100">
-                    <RefreshCcw className="mr-2 h-4 w-4" /> Retake
+                    <RefreshCcw className="mr-2 h-4 w-4" /> {t('retake', language)}
                   </button>
                 </div>
               </div>
             ) : (
               <div className="flex h-full items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white p-6 text-center text-slate-500">
                 <div>
-                  <p className="font-semibold text-slate-900">No photo selected yet</p>
-                  <p className="mt-2 text-sm">Choose an image to continue screening.</p>
+                  <p className="font-semibold text-slate-900">{t('noPhotoSelected', language)}</p>
+                  <p className="mt-2 text-sm">{t('chooseImage', language)}</p>
                 </div>
               </div>
             )}
@@ -110,7 +113,7 @@ export default function UploadImagePage() {
             Back
           </Button>
           <Button type="button" onClick={() => navigate('/screening/questions')} disabled={!imageDataUrl || !imageQuality.valid || pending}>
-            {pending ? 'Checking...' : 'Continue'}
+            {pending ? 'Checking...' : t('continue', language)}
           </Button>
         </div>
       </div>

@@ -38,7 +38,7 @@ export interface ScreeningResult {
   reasons: string[];
   nextAction: string;
   warningSigns: string[];
-  certainty: 'Limited' | 'Moderate' | 'Strong' | 'Unable to assess';
+  certainty: string;
   possibleConditions: string[];
 }
 

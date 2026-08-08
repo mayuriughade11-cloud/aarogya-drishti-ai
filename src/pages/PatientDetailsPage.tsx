@@ -5,9 +5,34 @@ import Card from '../components/common/Card';
 import { useLanguage } from '../hooks/useLanguage';
 import { usePatient } from '../hooks/usePatient';
 import { geocodeByPincode } from '../services/geocodeService';
+import { t } from '../i18n/translations';
 
 const genders = ['Male', 'Female', 'Other'] as const;
 const conditionOptions = ['Diabetes', 'Hypertension', 'Asthma', 'None'];
+
+const getGenderLabel = (value: string, language: string) => {
+  switch (value) {
+    case 'Female':
+      return t('female', language as any);
+    case 'Other':
+      return t('other', language as any);
+    default:
+      return t('male', language as any);
+  }
+};
+
+const getConditionLabel = (value: string, language: string) => {
+  switch (value) {
+    case 'Hypertension':
+      return t('conditionHypertension', language as any);
+    case 'Asthma':
+      return t('conditionAsthma', language as any);
+    case 'None':
+      return t('conditionNone', language as any);
+    default:
+      return t('conditionDiabetes', language as any);
+  }
+};
 
 export default function PatientDetailsPage() {
   const { patient, setPatient } = usePatient();
@@ -58,12 +83,12 @@ export default function PatientDetailsPage() {
     <Card>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <h2 className="text-2xl font-semibold text-slate-900">Patient details</h2>
-          <p className="mt-2 text-slate-600">Only essential information is required to continue screening.</p>
+          <h2 className="text-2xl font-semibold text-slate-900">{t('patientDetailsTitle', language)}</h2>
+          <p className="mt-2 text-slate-600">{t('patientDetailsDescription', language)}</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">Name</span>
+            <span className="text-sm font-medium text-slate-700">{t('name', language)}</span>
             <input
               value={patient.name}
               onChange={(event) => setPatient({ ...patient, name: event.target.value })}
@@ -72,7 +97,7 @@ export default function PatientDetailsPage() {
             />
           </label>
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">Age</span>
+            <span className="text-sm font-medium text-slate-700">{t('age', language)}</span>
             <input
               type="number"
               value={patient.age || ''}
@@ -83,7 +108,7 @@ export default function PatientDetailsPage() {
             />
           </label>
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">Gender</span>
+            <span className="text-sm font-medium text-slate-700">{t('gender', language)}</span>
             <select
               value={patient.gender}
               onChange={(event) => setPatient({ ...patient, gender: event.target.value as typeof patient.gender })}
@@ -91,13 +116,13 @@ export default function PatientDetailsPage() {
             >
               {genders.map((option) => (
                 <option key={option} value={option}>
-                  {option}
+                  {getGenderLabel(option, language)}
                 </option>
               ))}
             </select>
           </label>
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">Mobile number</span>
+            <span className="text-sm font-medium text-slate-700">{t('mobile', language)}</span>
             <input
               value={patient.mobile}
               onChange={(event) => setPatient({ ...patient, mobile: event.target.value })}
@@ -106,7 +131,7 @@ export default function PatientDetailsPage() {
             />
           </label>
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">Village</span>
+            <span className="text-sm font-medium text-slate-700">{t('village', language)}</span>
             <input
               value={patient.village}
               onChange={(event) => setPatient({ ...patient, village: event.target.value })}
@@ -115,7 +140,7 @@ export default function PatientDetailsPage() {
             />
           </label>
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">District</span>
+            <span className="text-sm font-medium text-slate-700">{t('district', language)}</span>
             <input
               value={patient.district}
               onChange={(event) => setPatient({ ...patient, district: event.target.value })}
@@ -124,7 +149,7 @@ export default function PatientDetailsPage() {
             />
           </label>
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">PIN code</span>
+            <span className="text-sm font-medium text-slate-700">{t('pinCode', language)}</span>
             <input
               value={patient.pinCode}
               onChange={(event) => setPatient({ ...patient, pinCode: event.target.value })}
@@ -133,7 +158,7 @@ export default function PatientDetailsPage() {
             />
           </label>
           <div className="block">
-            <span className="text-sm font-medium text-slate-700">Existing condition</span>
+            <span className="text-sm font-medium text-slate-700">{t('existingCondition', language)}</span>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {conditionOptions.map((condition) => (
                 <label key={condition} className="inline-flex items-center gap-2 rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3">
@@ -147,7 +172,7 @@ export default function PatientDetailsPage() {
                       setPatient({ ...patient, existingConditions: next });
                     }}
                   />
-                  <span className="text-sm text-slate-700">{condition}</span>
+                  <span className="text-sm text-slate-700">{getConditionLabel(condition, language)}</span>
                 </label>
               ))}
             </div>
@@ -160,14 +185,14 @@ export default function PatientDetailsPage() {
             onChange={(event) => setPatient({ ...patient, consent: event.target.checked })}
             className="mt-1 h-5 w-5 rounded border-slate-300 text-brand-700 focus:ring-brand-500"
           />
-          <span className="text-sm text-slate-700">I consent to use this app for preliminary screening and referral guidance.</span>
+          <span className="text-sm text-slate-700">{t('consentText', language)}</span>
         </label>
         {error && <p className="rounded-3xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
         <div className="flex justify-between gap-3">
           <Button type="button" className="bg-slate-700 hover:bg-slate-800" onClick={() => window.history.back()}>
-            Back
+            {t('back', language)}
           </Button>
-          <Button type="submit">Continue</Button>
+          <Button type="submit">{t('continue', language)}</Button>
         </div>
       </form>
     </Card>

@@ -4,6 +4,7 @@ import { Search, MapPin, Filter, Clock3 } from 'lucide-react';
 import { demoFacilities } from '../data/demoFacilities';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { usePatient } from '../hooks/usePatient';
+import { t } from '../i18n/translations';
 import { useLanguage } from '../hooks/useLanguage';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
@@ -11,6 +12,23 @@ import { Link } from 'react-router-dom';
 import { calculateDistance } from '../utils/distance';
 
 const facilityTypes = ['Sub-centre', 'Ayushman Arogya Mandir', 'Primary Health Centre', 'Community Health Centre', 'Rural Hospital', 'District Hospital'];
+
+const getFacilityTypeLabel = (value: string, language: string) => {
+  switch (value) {
+    case 'Ayushman Arogya Mandir':
+      return t('facilityTypeAyushmanArogyaMandir', language as any);
+    case 'Primary Health Centre':
+      return t('facilityTypePrimaryHealthCentre', language as any);
+    case 'Community Health Centre':
+      return t('facilityTypeCommunityHealthCentre', language as any);
+    case 'Rural Hospital':
+      return t('facilityTypeRuralHospital', language as any);
+    case 'District Hospital':
+      return t('facilityTypeDistrictHospital', language as any);
+    default:
+      return t('facilityTypeSubCentre', language as any);
+  }
+};
 
 export default function FacilitiesPage() {
   const { position, loading, error } = useGeolocation();
@@ -44,22 +62,22 @@ export default function FacilitiesPage() {
         <Card>
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-semibold text-slate-900">Nearby healthcare facilities</h2>
-              <p className="mt-2 text-slate-600">Use your current location or search by village, district, or PIN code.</p>
+              <h2 className="text-2xl font-semibold text-slate-900">{t('facilitiesTitle', language)}</h2>
+              <p className="mt-2 text-slate-600">{t('facilitiesDescription', language)}</p>
             </div>
             <div className="rounded-3xl bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-700">{language.toUpperCase()}</div>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <label className="flex items-center gap-2 rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3">
               <Search className="h-5 w-5 text-slate-500" />
-              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search village, district, PIN" className="w-full bg-transparent outline-none" />
+              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t('searchPlaceholder', language)} className="w-full bg-transparent outline-none" />
             </label>
             <label className="flex items-center gap-2 rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3">
               <Filter className="h-5 w-5 text-slate-500" />
               <select value={filter} onChange={(event) => setFilter(event.target.value)} className="w-full bg-transparent outline-none">
-                <option value="">All facility types</option>
+                <option value="">{t('allFacilityTypes', language)}</option>
                 {facilityTypes.map((type) => (
-                  <option key={type} value={type}>{type}</option>
+                  <option key={type} value={type}>{getFacilityTypeLabel(type, language)}</option>
                 ))}
               </select>
             </label>
@@ -89,13 +107,13 @@ export default function FacilitiesPage() {
         <Card>
           <div className="space-y-4">
             <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-              <p className="font-semibold text-slate-900">Location status</p>
+              <p className="font-semibold text-slate-900">{t('locationStatus', language)}</p>
               <p className="mt-2 text-sm text-slate-600">{loading ? 'Obtaining current location…' : error ? error : position ? `Using current location at ${position.lat.toFixed(2)}, ${position.lng.toFixed(2)}` : 'Location not available yet.'}</p>
             </div>
             <div className="rounded-3xl border border-slate-200 bg-white p-4">
               <div className="flex items-center gap-2 text-brand-700">
                 <MapPin className="h-5 w-5" />
-                <p className="font-semibold">Facilities found</p>
+                <p className="font-semibold">{t('facilitiesFound', language)}</p>
               </div>
               <div className="mt-4 space-y-3">
                 {facilities.slice(0, 5).map((facility) => (
@@ -103,21 +121,21 @@ export default function FacilitiesPage() {
                     <p className="font-semibold text-slate-900">{facility.name}</p>
                     <p className="text-sm text-slate-600">{facility.type}</p>
                     <p className="mt-2 text-sm text-slate-600">{facility.address}</p>
-                    <p className="mt-2 text-sm text-slate-600">Distance: {basePosition ? `${facility.distance.toFixed(1)} km` : 'Unknown'}</p>
+                    <p className="mt-2 text-sm text-slate-600">{t('distance', language)}: {basePosition ? `${facility.distance.toFixed(1)} km` : 'Unknown'}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <Link to="/appointment" className="rounded-full border border-brand-600 bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700">Book visit</Link>
-                      <a href={`tel:${facility.phone}`} className="rounded-full border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700">Call</a>
+                      <Link to="/appointment" className="rounded-full border border-brand-600 bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700">{t('bookVisit', language)}</Link>
+                      <a href={`tel:${facility.phone}`} className="rounded-full border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700">{t('call', language)}</a>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
             <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
-              <p className="font-semibold text-slate-900">Note</p>
+              <p className="font-semibold text-slate-900">{t('note', language)}</p>
               <p className="mt-2">These are sample facilities for the prototype. Always verify with local health authorities before visiting.</p>
             </div>
             <Button type="button" onClick={() => setFilter('')}>
-              Reset filters
+              {t('resetFilters', language)}
             </Button>
           </div>
         </Card>
