@@ -33,3 +33,4 @@ AI-assisted rural healthcare screening and referral prototype.
 
 - This is a front-end prototype. No external medical API is required.
 - The screening engine uses deterministic rules and a mock AI abstraction.
+# aarogya-drishti-ai
